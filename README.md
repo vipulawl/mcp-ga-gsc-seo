@@ -18,6 +18,7 @@ This repository is the **public documentation and community surface** for that *
 3. [What you get in practice](#what-you-get-in-practice)
 4. [How MCP helps compared to exports and generic AI](#how-mcp-helps-compared-to-exports-and-generic-ai)
 5. [Quick start (Claude.ai)](#quick-start-claudeai)
+   - [Install in VS Code (GitHub Copilot)](#install-in-vs-code-github-copilot)
 6. [Built-in prompts in Claude (`/` menu)](#built-in-prompts-in-claude--menu)
 7. [Tools reference](#tools-reference)
 8. [Example workflows (copy ideas into your chats)](#example-workflows-copy-ideas-into-your-chats)
@@ -110,6 +111,33 @@ If you use Claude Desktop instead of the web app, you can still reach the **host
 Place this in your Claude Desktop MCP config. You’ll still complete OAuth in the browser when first connecting.
 
 ---
+
+## Install in VS Code (GitHub Copilot)
+
+Copilot agent mode in VS Code connects to the hosted server directly; nothing to install or run.
+
+**One command** (VS Code 1.101+):
+
+```bash
+code --add-mcp '{"name":"sellonllm-ga4-gsc","type":"http","url":"https://www.sellonllm.com/api/mcp"}'
+```
+
+**Or add it to `.vscode/mcp.json`** (this workspace) or your user `mcp.json` (*MCP: Open User Configuration*):
+
+```json
+{
+  "servers": {
+    "sellonllm-ga4-gsc": {
+      "type": "http",
+      "url": "https://www.sellonllm.com/api/mcp"
+    }
+  }
+}
+```
+
+Then open Copilot Chat, switch to **Agent** mode and pick the SellOnLLM tools from the tools menu. VS Code asks you to sign in with Google the first time; pick the account that has your GA4 property and Search Console site.
+
+Same URL works in Cursor, Claude, ChatGPT and any client that supports remote (Streamable HTTP) MCP servers.
 
 ## Built-in prompts in Claude (`/` menu)
 
